@@ -35,24 +35,24 @@ fn main() {
 
     let mut houses_visited: Vec<(i32, i32)> = vec![(0, 0)];
 
-    let mut santa_1 = Santa::new();
+    let mut santa1 = Santa::new();
 
     for instruction in input.chars() {
-        santa_1.step(&instruction, &mut houses_visited);
+        santa1.step(&instruction, &mut houses_visited);
     }
 
     println!("{}", houses_visited.len());
 
     let mut houses_visited: Vec<(i32, i32)> = vec![(0, 0)];
 
-    let mut santa_1 = Santa::new();
-    let mut santa_2 = Santa::new();
+    let mut santa1 = Santa::new();
+    let mut santa2 = Santa::new();
 
     for (i, instruction) in input.chars().enumerate() {
         if i % 2 == 0 {
-            santa_1.step(&instruction, &mut houses_visited);
+            santa1.step(&instruction, &mut houses_visited);
         } else {
-            santa_2.step(&instruction, &mut houses_visited);
+            santa2.step(&instruction, &mut houses_visited);
         }
     }
 
