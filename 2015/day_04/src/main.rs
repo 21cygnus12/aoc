@@ -1,20 +1,34 @@
 // The Ideal Stocking Stuffer
+fn find_hash(input: &str, target_amount: usize) -> bool {
+    let output = format!("{:x}", md5::compute(input));
+
+    output.chars().take(target_amount).all(|c| c == '0')
+}
+
 fn main() {
     let key = "iwrupvqb";
 
-    let mut min5 = 0;
+    let mut min = 0;
 
     loop {
-        let input = format!("{}{}", key, min5);
+        let input = format!("{}{}", key, min);
 
-        let output = format!("{:x}", md5::compute(input));
-
-        if output.chars().take(5).all(|c| c == '0') {
+        if find_hash(&input, 5) {
             break;
         }
 
-        min5 += 1;
+        min += 1;
     }
+    println!("{}", min);
 
-    println!("{}", min5);
+    loop {
+        let input = format!("{}{}", key, min);
+
+        if find_hash(&input, 6) {
+            break;
+        }
+
+        min += 1;
+    }
+    println!("{}", min);
 }
