@@ -5,25 +5,29 @@ use std::fs;
 fn main() {
     let input = fs::read_to_string("input").unwrap();
 
-    let mut total_paper = 0;
+    let mut total_feet = 0;
+    let mut total_ribbon = 0;
+
     for line in input.lines() {
-        let dimensions = line.split('x').map(|num| num.parse().unwrap()).collect();
-        total_paper += calculate_needed_paper(dimensions)
+        let mut dimensions: Vec<u32> =
+            line.split("x").map(|i| i.parse().unwrap()).collect();
+        dimensions.sort();
+
+        let l = dimensions[0];
+        let w = dimensions[1];
+        let h = dimensions[2];
+
+        let smallest_side_area = l * w;
+        let surface_area = 2 * l * w + 2 * w * h + 2 * h * l;
+
+        total_feet += surface_area + smallest_side_area;
+
+        let smallest_perimeter = 2 * l + 2 * w;
+        let volume = l * w * h;
+
+        total_ribbon += smallest_perimeter + volume;
     }
 
-    println!("{}", total_paper);
-}
-
-fn calculate_needed_paper(dimensions: Vec<u32>) -> u32 {
-    let length = dimensions[0];
-    let width = dimensions[1];
-    let height = dimensions[2];
-
-    let side_areas = vec![length * width, width * height, height * length];
-    let smallest_side = *side_areas.iter().min().unwrap();
-
-    let needed_paper = side_areas
-        .iter()
-        .fold(smallest_side, |amount, side| amount + 2 * side);
-    needed_paper
+    println!("{}", total_feet);
+    println!("{}", total_ribbon);
 }
