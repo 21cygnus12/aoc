@@ -4,7 +4,8 @@ use std::fs;
 fn main() {
     let input = fs::read_to_string("input").unwrap();
 
-    let mut grid = [[false; 1000]; 1000];
+    let mut grid1 = vec![vec![false; 1000]; 1000];
+    let mut grid2 = vec![vec![0; 1000]; 1000];
 
     for line in input.lines() {
         let mut parts: Vec<&str> = line.split_whitespace().collect();
@@ -27,32 +28,44 @@ fn main() {
             for x in start_x..end_x + 1 {
                 match parts[0] {
                     "on" => {
-                        grid[y][x] = true;
+                        grid1[y][x] = true;
+                        grid2[y][x] += 1;
                     }
                     "off" => {
-                        grid[y][x] = false;
+                        grid1[y][x] = false;
+                        if grid2[y][x] > 0 {
+                            grid2[y][x] -= 1;
+                        }
                     }
                     "toggle" => {
-                        if grid[y][x] {
-                            grid[y][x] = false;
+                        if grid1[y][x] {
+                            grid1[y][x] = false;
                         } else {
-                            grid[y][x] = true;
+                            grid1[y][x] = true;
                         }
+                        grid2[y][x] += 2;
                     }
                     _ => (),
                 }
             }
         }
     }
-
     let mut total_lit = 0;
 
-    for row in grid {
+    for row in grid1 {
         for light in row {
             if light {
                 total_lit += 1;
             }
         }
     }
+    let mut total_brightness = 0;
+
+    for row in grid2 {
+        for light in row {
+            total_brightness += light;
+        }
+    }
     println!("{}", total_lit);
+    println!("{}", total_brightness);
 }
