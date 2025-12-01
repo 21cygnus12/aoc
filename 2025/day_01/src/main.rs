@@ -21,19 +21,42 @@ fn main() {
             _ => panic!(),
         };
 
-        pointing_at = rotate(pointing_at, amount, spin_direction);
-
-        if pointing_at == 0 {
-            solution += 1;
-        }
+        pointing_at = rotate(pointing_at, amount, spin_direction, &mut solution);
     }
 
     println!("{}", solution);
 }
 
-fn rotate(start: i32, amount: i32, direction: SpinDirection) -> i32 {
+fn rotate(start: i32, amount: i32, direction: SpinDirection, solution: &mut u32) -> i32 {
+    let mut pointing_at = start;
     match direction {
-        SpinDirection::Left => (start - amount) % 100,
-        SpinDirection::Right => (start + amount) % 100,
+        SpinDirection::Left => {
+            for _ in 0..amount {
+                pointing_at -= 1;
+
+                if pointing_at < 0 {
+                    pointing_at = 99;
+                }
+
+                if pointing_at == 0 {
+                    *solution += 1;
+                }
+            }
+            pointing_at
+        }
+        SpinDirection::Right => {
+            for _ in 0..amount {
+                pointing_at += 1;
+
+                if pointing_at > 99 {
+                    pointing_at = 0;
+                }
+
+                if pointing_at == 0 {
+                    *solution += 1;
+                }
+            }
+            pointing_at
+        }
     }
 }
