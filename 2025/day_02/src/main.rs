@@ -11,12 +11,16 @@ fn main() {
         let end: u64 = parts[1].parse().unwrap();
 
         for i in start..=end {
-            let num = i.to_string();
+            let num_str = i.to_string();
+            let slice: Vec<char> = num_str.chars().collect();
 
-            let halves = num.split_at(num.len() / 2);
+            for j in 1..num_str.len() {
+                let first = slice.chunks(j).next().unwrap();
 
-            if halves.0 == halves.1 {
-                solution += i;
+                if slice.chunks(j).all(|chunk| chunk == first) {
+                    solution += i;
+                    break;
+                }
             }
         }
     }
