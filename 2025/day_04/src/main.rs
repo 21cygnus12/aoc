@@ -18,14 +18,24 @@ fn main() {
         }
     }
 
-    for (y, row) in grid.iter().enumerate() {
-        for (x, _) in row.iter().enumerate() {
-            if grid[y][x] {
-                if count_adjacent(x as i32, y as i32, &grid) < 4 {
-                    solution += 1;
+    loop {
+        let mut new_solution = 0;
+        let mut new_grid = grid.clone();
+        for (y, row) in grid.iter().enumerate() {
+            for (x, _) in row.iter().enumerate() {
+                if grid[y][x] {
+                    if count_adjacent(x as i32, y as i32, &grid) < 4 {
+                        new_solution += 1;
+                        new_grid[y][x] = false;
+                    }
                 }
             }
         }
+        if new_solution == 0 {
+            break;
+        }
+        grid = new_grid;
+        solution += new_solution;
     }
 
     println!("{}", solution);
