@@ -13,15 +13,24 @@ fn main() {
         ranges.push(range);
     }
 
-    for line in input.lines().skip_while(|line| line != &"").skip(1) {
-        let id: u64 = line.parse().unwrap();
+    ranges.sort();
 
-        for range in ranges.iter() {
-            if id > range.0 && id < range.1 {
-                solution += 1;
-                break;
-            }
+    let mut non_overlapping = Vec::new();
+
+    let mut range = ranges[0];
+
+    for curr_range in ranges.iter().skip(1) {
+        if curr_range.0 <= range.1 {
+            range.1 = range.1.max(curr_range.1);
+        } else {
+            non_overlapping.push(range);
+            range = *curr_range;
         }
+    }
+    non_overlapping.push(range);
+
+    for non_overlapping_range in non_overlapping {
+        solution += non_overlapping_range.1 - non_overlapping_range.0 + 1;
     }
 
     println!("{}", solution);
